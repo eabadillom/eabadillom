@@ -51,6 +51,33 @@ Cuando necesites devolver una lista de empresas "de acuerdo a ciertos criterios"
 * **Combinado:**
   `GET /empresas?activa=true&sector=finanzas&page=1&limit=10`
 
+### Búsqueda por criterios distintos al ID
+
+El `{id}` en la ruta se reserva para el identificador del recurso. Para buscar
+por cualquier otro atributo, usa query parameters sobre la colección:
+
+* ✅ `GET /v1/empresas?rfc=ABC010101AB1`
+* ❌ `GET /v1/empresas/rfc/ABC010101AB1`
+* ❌ `GET /v1/empresas/buscar-por-rfc?rfc=ABC010101AB1`
+
+La respuesta siempre es una colección, aunque el criterio sea único. Si no hay
+coincidencias, se devuelve `200 OK` con `"data": []`.
+
+Documenta en cada parámetro si la coincidencia es exacta o parcial.
+
+### Búsquedas que no deben viajar en la URL
+
+Por defecto, toda búsqueda usa `GET` con query parameters. Solo cuando los
+criterios incluyan datos sensibles, o sean demasiado extensos o complejos para
+la URL, se permite:
+
+`POST /v1/empresas/busquedas`
+
+* Los filtros viajan en el cuerpo de la petición (JSON, en `camelCase`).
+* Responde `200 OK` con la misma estructura que el listado.
+* No crea ni modifica información.
+* No se crean rutas por criterio (❌ `/empresas/buscar-por-rfc`).
+
 ---
 
 ## 4. Jerarquía para recursos anidados
