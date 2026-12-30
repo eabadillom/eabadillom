@@ -19,6 +19,7 @@ Enfocado en construir soluciones escalables, mantener buenas prácticas de arqui
 ### Estándares y Guías de Desarrollo
 Documentación técnica que aplico transversalmente en mis proyectos para asegurar la calidad y trazabilidad del código:
 
+* **[Guía para creación de un proyecto java en Maven](./docs/maven-jar-jdk8.md):** Pasos sencillos para la creación de un proyecto en maven (jar).
 * **[Guía de nomenclatura y diseño para endpoints REST](./docs/estandares-api-rest.md):** Convenciones para estandarizar el diseño de recursos HTTP, códigos de estado y ejemplos de implementación en Java.
 * **[Guía de Convenciones: Base de Datos y Desarrollo Java](./docs/estandres-bd-java.md):** Convenciones para estándares de nomenclatura para el diseño de bases de datos relacionales y el desarrollo de código en Java.
 * **[Guía de Convenciones: Capa de Servicio y Acceso a Datos (Service / DAO)](./docs/estandares-service-dao.md):** Buenas prácticas en Java para mantener llamadas directas hacia los DAOs y evitar métodos envoltorio innecesarios.
